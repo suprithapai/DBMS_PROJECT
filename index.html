@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Project Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+      body {
+          font-family: 'Inter', sans-serif;
+          background-color: #0f172a; /* Fallback background */
+      }
+      /* Animation for content */
+      @keyframes fadeIn {
+          from { opacity: 0; transform: translateY(10px); }
+          to { opacity: 1; transform: translateY(0); }
+      }
+      .fade-in {
+          animation: fadeIn 0.5s ease-in-out;
+      }
+  </style>
+</head>
+<body class="bg-cover bg-center">
+
+  <!-- Login View Container -->
+  <div id="login-view" class="min-h-screen flex items-center justify-center" style="background-image: url('https://placehold.co/1920x1080/0f172a/0f172a?text=');">
+    <div class="bg-white rounded-3xl shadow-2xl flex w-full max-w-5xl overflow-hidden">
+      <!-- Left panel -->
+      <div class="w-1/2 bg-gradient-to-br from-indigo-900 to-purple-900 p-10 text-white flex-col justify-center items-center text-center hidden md:flex">
+        <img src="https://placehold.co/100x100/ffffff/6366f1?text=Logo" alt="Logo" class="w-20 mb-6 rounded-full" />
+        <h1 class="text-2xl font-bold mb-2">Welcome to</h1>
+        <h2 class="text-xl">Digital Campus</h2>
+      </div>
+      <!-- Right panel -->
+      <div class="w-full md:w-1/2 p-10 relative flex flex-col justify-center">
+        <div class="flex justify-end mb-6">
+          <button type="button" id="facultyBtn" class="font-semibold px-4 py-1 rounded-full mr-2">Faculty</button>
+          <button type="button" id="studentBtn" class="font-semibold px-4 py-1 rounded-full">Student</button>
+        </div>
+        <h2 id="loginTitle" class="text-2xl font-semibold mb-6 text-gray-700">Faculty Login</h2>
+        
+        <!-- Error Message Placeholder -->
+        <div id="error-message" class="hidden text-center text-sm text-red-600 bg-red-100 p-3 rounded-md mb-4"></div>
+
+        <form id="login-form" class="space-y-4">
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-purple-600 text-lg">👤</span>
+            <input type="text" id="loginId" placeholder="Enter ID" required class="pl-12 w-full py-2 rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400" />
+          </div>
+          <div class="relative">
+            <span class="absolute left-4 top-1/2 -translate-y-1/2 text-purple-600 text-lg">🔒</span>
+            <input type="password" placeholder="Password" id="passwordInput" required class="pl-12 w-full py-2 rounded-full bg-gray-100 focus:outline-none focus:ring-2 focus:ring-purple-400" />
+          </div>
+          <label class="flex items-center text-sm text-gray-600 cursor-pointer">
+            <input type="checkbox" id="showPasswordCheck" class="mr-2 h-4 w-4 text-purple-600 focus:ring-purple-500 border-gray-300 rounded"> Show Password
+          </label>
+          <button type="submit" class="w-full bg-purple-600 hover:bg-purple-700 text-white font-semibold py-2 rounded-full transition">LOGIN</button>
+        </form>
+        
+        <div id="study-tip-container" class="mt-8 p-4 bg-purple-50 border border-purple-200 rounded-lg text-center">
+            <p class="font-semibold text-purple-800">✨ AI Study Tip of the Day</p>
+            <p id="study-tip-content" class="text-sm text-purple-700 mt-2 italic">Fetching a helpful tip for you...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard View Container (Initially Hidden) -->
+  <div id="dashboard-view" class="hidden">
+      <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a class="text-xl font-bold text-gray-800" href="#">ProjectManager</a>
+            <div id="nav-links">
+                <!-- Nav links will be dynamically inserted here -->
+            </div>
+        </div>
+    </nav>
+    <main id="app-content" class="container mx-auto p-4 md:p-6">
+        <!-- Dashboard content will be loaded here -->
+    </main>
+  </div>
+
+  <!-- Main Application JavaScript -->
+  <script src="app.js"></script>
+</body>
+</html>
